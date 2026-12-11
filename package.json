@@ -1,0 +1,22 @@
+{
+  "name": "Ruoless",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ruoless - 纯前端静态博客（SSG + 原生 SPA Router）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/build.js",
+    "preview": "vite preview",
+    "verify": "node scripts/verify.js",
+    "verify:idempotent": "node scripts/verify-idempotent.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.1.0",
+    "highlight.js": "^11.10.0",
+    "marked": "^12.0.2"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  }
+}

@@ -1,0 +1,53 @@
+/**
+ * 分页样式
+ *
+ * 标记由 core/Pagination/Pagination.js 产出：
+ *   nav.pagination > a.page-btn ×2 + span.page-info
+ *
+ * 约束：
+ *   - 全部尺寸/颜色走 main.css 的 CSS 变量，不写硬编码值
+ *   - 总页数 ≤1 时组件返回空串，本文件无需处理「隐藏」逻辑
+ *   - 禁用态用 aria-disabled + .disabled 双保险，键盘与鼠标行为一致
+ */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  /**---border-top: 1px solid var(--color-border);---**/
+}
+
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.page-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.page-btn.disabled {
+  border-color: var(--color-border);
+  color: var(--color-muted);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.page-info {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}

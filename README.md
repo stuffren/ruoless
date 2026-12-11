@@ -1,0 +1,2 @@
+Ruoless is a pure frontend static personal blog.
+during the build phase, it generates complete HTML from Markdown, and at runtime, it uses native JavaScript to take over internal routing. There is no backend, no database, and no server-side process.

@@ -1,0 +1,24 @@
+﻿.site-footer {
+  border-top: 1px solid var(--color-border);
+  /**background: var(--color-surface);**/
+  margin-top: auto;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.footer-inner {
+  width: 100%;
+  max-width: var(--layout-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+  color: #9aa4ad;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  text-align: center;
+}
+
+.copyright {
+  margin: 0;
+}

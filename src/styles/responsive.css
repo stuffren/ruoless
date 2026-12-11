@@ -1,0 +1,37 @@
+/**
+ * 响应式样式（P1-7）
+ *
+ * 断点口径：>=768px 为桌面态，<768px 为移动态。
+ * 移动态下隐藏桌面导航、显示汉堡按钮，由 header.css 的 .nav-mobile.open 控制展开。
+ *
+ * 为什么单独一个文件：
+ *   header.css 只负责「桌面结构」的静态样式，断点行为集中在此，
+ *   避免两处各写一半 @media 导致断点值不一致（如 767 与 768 混用会留下 1px 空档）。
+ *
+ * 约束：
+ *   - 尺寸全部走 main.css 的 CSS 变量，不写硬编码值
+ *   - 只做样式，开合逻辑在 src/layout/Header.js 的 bindHeader()
+ */
+
+@media (max-width: 767px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  /* 移动态下导航项改为整行可点，扩大触控热区 */
+  .nav-mobile .nav-link {
+    padding: var(--space-2) 0;
+    font-size: var(--text-base);
+  }
+}
+
+@media (min-width: 768px) {
+  /* 桌面态下移动菜单必须彻底退出布局，避免与桌面导航同时可见 */
+  .nav-mobile {
+    display: none;
+  }
+}

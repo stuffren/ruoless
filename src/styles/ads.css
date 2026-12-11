@@ -1,0 +1,53 @@
+/**
+ * 广告位样式（P1-6）
+ *
+ * 标记由 src/layout/AdSlot.js 产出，实际结构来自 core/google_adsense：
+ *   section.ad-slot > span.ad-slot-label + div.ad-slot-body > ins.adsbygoogle.ad-slot-ins
+ *   未配置时：section.ad-slot > div.ad-slot-placeholder
+ *
+ * 约束：
+ *   - 尺寸/颜色/间距全部走 main.css 的 CSS 变量，不写硬编码值
+ *   - ins 被 SDK 填充前高度为 0，给 body 一个最小高度避免页面抖动
+ *   - 广告位位于 footer 上方、#route-view 之外，因此样式与路由无关
+ */
+
+.ad-slot {
+  width: 100%;
+  max-width: var(--layout-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-surface);
+}
+
+.ad-slot-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ad-slot-body {
+  min-height: 0;
+}
+
+.ad-slot-ins {
+  display: block;
+  width: 100%;
+  max-height: 95px;
+  overflow: hidden;
+}
+
+.ad-slot-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-7);
+  padding: var(--space-5);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
