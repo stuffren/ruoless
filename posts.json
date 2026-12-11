@@ -1,0 +1,156 @@
+[
+  {
+    "id": "13",
+    "slug": "13",
+    "title": "git status -sb 那一行到底在比什么",
+    "date": "2026-12-10",
+    "category": "tech",
+    "tags": [
+      "git"
+    ],
+    "description": "推送失败时，它用一行输出告诉你三件事：哪些文件没提交、本地有没有没推上去的 commit、远程有没有你还没拉下来的 commit。"
+  },
+  {
+    "id": "03",
+    "slug": "03",
+    "title": "git push报错Bad configuration option",
+    "date": "2026-12-01",
+    "category": "tech",
+    "tags": [
+      "git"
+    ],
+    "description": "这是典型的SSH配置文件编码错误，导致git push报错的情况。"
+  },
+  {
+    "id": "11",
+    "slug": "11",
+    "title": "用 CSS 变量搭一套最小设计系统",
+    "date": "2026-02-25",
+    "category": "tech",
+    "tags": [
+      "tooling"
+    ],
+    "description": "不需要设计系统库，把字号、行高、间距、颜色收敛成变量就够了。"
+  },
+  {
+    "id": "writing-notes",
+    "slug": "writing-notes",
+    "title": "关于写作的一点想法",
+    "date": "2026-02-20",
+    "category": "notes",
+    "tags": [],
+    "description": "写作最难的部分不是表达，而是想清楚自己到底要说什么。"
+  },
+  {
+    "id": "reading-refactoring",
+    "slug": "reading-refactoring",
+    "title": "《重构》二十年后再读",
+    "date": "2026-02-15",
+    "category": "reading",
+    "tags": [
+      "reading-notes"
+    ],
+    "description": "书里的手法没有变，但适用场景变了——现在重构的阻力更多来自组织而非技术。"
+  },
+  {
+    "id": "reading-deep-work",
+    "slug": "reading-deep-work",
+    "title": "《深度工作》读后",
+    "date": "2026-02-10",
+    "category": "reading",
+    "tags": [
+      "reading-notes"
+    ],
+    "description": "这本书真正的贡献不是\"要专注\"这个结论，而是把专注拆成了可执行的条件。"
+  },
+  {
+    "id": "12",
+    "slug": "12",
+    "title": "从 Markdown 到 HTML 的流水线",
+    "date": "2026-02-05",
+    "category": "tech",
+    "tags": [
+      "ssg",
+      "tooling"
+    ],
+    "description": "一条流水线的质量取决于它在哪里失败，而不是它跑得多快。"
+  },
+  {
+    "id": "07",
+    "slug": "07",
+    "title": "静态站的 SEO 其实更简单",
+    "date": "2026-02-01",
+    "category": "tech",
+    "tags": [
+      "ssg"
+    ],
+    "description": "当每个页面都有一份真实 HTML 时，SEO 的大部分工作已经自动完成了。"
+  },
+  {
+    "id": "08",
+    "slug": "08",
+    "title": "用 History API 写一个够用的路由",
+    "date": "2026-01-25",
+    "category": "tech",
+    "tags": [
+      "javascript"
+    ],
+    "description": "不需要复杂的匹配算法，一个模式表加一次遍历就能覆盖内容站点的全部路由需求。"
+  },
+  {
+    "id": "10",
+    "slug": "10",
+    "title": "环境变量只该有一个来源",
+    "date": "2026-01-20",
+    "category": "tech",
+    "tags": [
+      "tooling"
+    ],
+    "description": "同一个配置项散落在三处、各自带一份默认值，是构建类项目最常见的技术债。"
+  },
+  {
+    "id": "04",
+    "slug": "04",
+    "title": "Vite 配置里的三个坑",
+    "date": "2026-01-15",
+    "category": "tech",
+    "tags": [
+      "tooling"
+    ],
+    "description": "base、define、emptyOutDir 这三项在静态站项目里最容易配错，且错了很难排查。"
+  },
+  {
+    "id": "05",
+    "slug": "05",
+    "title": "为什么不用框架",
+    "date": "2026-01-10",
+    "category": "tech",
+    "tags": [
+      "javascript"
+    ],
+    "description": "一个内容型站点需要的运行时能力其实很少，引入框架的成本远高于收益。"
+  },
+  {
+    "id": "06",
+    "slug": "06",
+    "title": "SSG 与 SPA 不是对立的",
+    "date": "2026-01-05",
+    "category": "tech",
+    "tags": [
+      "ssg"
+    ],
+    "description": "静态生成解决首屏和 SEO，单页路由解决交互体验，两者可以共存于同一份产物。"
+  },
+  {
+    "id": "hello-world",
+    "slug": "hello-world",
+    "title": "你好，世界",
+    "date": "2026-01-01",
+    "category": "tech",
+    "tags": [
+      "javascript",
+      "ssg"
+    ],
+    "description": "这是这个站点的第一篇文章，说明为什么要用纯静态的方式重新搭一个博客。"
+  }
+]

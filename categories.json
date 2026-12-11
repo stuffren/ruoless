@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "notes",
+    "name": "随笔",
+    "description": "零散记录，不成体系的想法。",
+    "count": 1
+  },
+  {
+    "slug": "reading",
+    "name": "读书",
+    "description": "读过的书，以及读完之后留下的笔记。",
+    "count": 2
+  },
+  {
+    "slug": "tech",
+    "name": "技术",
+    "description": "工程实践、架构取舍与实现细节。",
+    "count": 11
+  }
+]
