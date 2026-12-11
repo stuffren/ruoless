@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>用 History API 写一个够用的路由 | Ruoless</title>
+  <meta name="description" content="不需要复杂的匹配算法，一个模式表加一次遍历就能覆盖内容站点的全部路由需求。">
+  <meta property="og:title" content="用 History API 写一个够用的路由">
+  <meta property="og:description" content="不需要复杂的匹配算法，一个模式表加一次遍历就能覆盖内容站点的全部路由需求。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://id6b.top/posts/08/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://id6b.top/posts/08/">
+  <meta name="google-adsense-account" content="ca-pub-5246023826032601">
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5246023826032601"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DABhio2h.css">
+</head>
+<body>
+  <div id="app">
+<header class="site-header"><div class="header-inner"><a class="site-brand" href="/">Ruoless</a><nav class="nav-desktop" aria-label="主导航"><a class="nav-link" href="/" data-nav-index="0">首页</a><a class="nav-link" href="/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/about/" data-nav-index="3">关于</a></nav><button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="nav-mobile"><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span></button></div><nav class="nav-mobile" id="nav-mobile" aria-label="移动端导航"><a class="nav-link" href="/" data-nav-index="0">首页</a><a class="nav-link" href="/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/about/" data-nav-index="3">关于</a></nav></header>
+    <main class="site-main">
+      <div id="route-view" data-route-path="/posts/08/">
+<article class="post-detail" data-page-body><nav class="breadcrumb" aria-label="breadcrumb"><a href="/">首页</a><span class="sep">/</span><a href="/categories/tech/">技术</a><span class="sep">/</span><span class="breadcrumb-current" aria-current="page">用 History API 写一个够用的路由</span></nav><header class="post-head"><h1 class="post-title">用 History API 写一个够用的路由</h1><div class="post-meta"><time class="post-date" datetime="2026-01-25">2026-01-25</time><a class="post-category" href="/categories/tech/">技术</a><span class="post-tags"><a class="post-tag" href="/tags/javascript/">JavaScript</a></span></div></header><div class="post-content"><p>内容站点的路由有个特点：<strong>模式数量固定，且都是静态结构</strong>。没有动态拼接、没有嵌套参数、没有通配中间段。</p>
+<p>所以路由可以写得非常简单。</p>
+<h2>模式匹配</h2>
+<p>把 <code>/posts/:slug/</code> 这样的模式编译成正则，遍历匹配表，第一个命中的就是目标路由：</p>
+<pre><code class="hljs language-js">router.<span class="hljs-title function_">register</span>(<span class="hljs-string">&#x27;/posts/:slug/&#x27;</span>, handler);</code></pre><p>handler 拿到解析出的 <code>params</code>，返回一个元素，路由器负责替换容器内容。</p>
+<h2>为什么不用现成库</h2>
+<p>现成路由库通常要处理嵌套路由、路由守卫、异步组件、状态序列化。这些能力对内容站点全是负担，而它们的 API 又会成为长期依赖。</p>
+<p>自己写一个两百行的实现，能覆盖全部需求，且永远不需要迁移。</p>
+<h2>要注意的一点</h2>
+<p>History API 的 <code>pushState</code> 不会自动触发导航，必须自己监听 <code>popstate</code> 来处理浏览器前进后退。这一点漏了，用户按后退键页面就不动。</p>
+</div></article>
+      </div>
+    </main>
+<section class="ad-slot" aria-label="广告">
+  <span class="ad-slot-label">广告</span>
+  <div class="ad-slot-body"><ins class="adsbygoogle ad-slot-ins" style="display:block" data-ad-client="ca-pub-5246023826032601" data-ad-slot="8501189894" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div>
+</section><footer class="site-footer"><div class="footer-inner"><p class="copyright">&copy; 2026 -  Ruoless by Vanilla JS Development - All rights reserved.</p></div></footer>
+  </div>
+  <script type="module" crossorigin src="/assets/index-dJE8lFqF.js"></script>
+</body>
+</html>
