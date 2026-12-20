@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>关于 | Ruoless</title>
+  <meta name="description" content="关于这个站点、它的取舍，以及为什么选择纯静态方案。">
+  <meta property="og:title" content="关于">
+  <meta property="og:description" content="关于这个站点、它的取舍，以及为什么选择纯静态方案。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://stuffren.github.io/ruoless/about/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://stuffren.github.io/ruoless/about/">
+  <meta name="google-adsense-account" content="ca-pub-5246023826032601">
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5246023826032601"></script>
+  <link rel="stylesheet" crossorigin href="/ruoless/assets/index-C-ADAvfq.css">
+</head>
+<body>
+  <div id="app">
+<header class="site-header"><div class="header-inner"><a class="site-brand" href="/ruoless/">Ruoless</a><nav class="nav-desktop" aria-label="主导航"><a class="nav-link" href="/ruoless/" data-nav-index="0">首页</a><a class="nav-link" href="/ruoless/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/ruoless/tags/" data-nav-index="2">标签</a><a class="nav-link active" href="/ruoless/about/" data-nav-index="3" aria-current="page">关于</a></nav><button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="nav-mobile"><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span></button></div><nav class="nav-mobile" id="nav-mobile" aria-label="移动端导航"><a class="nav-link" href="/ruoless/" data-nav-index="0">首页</a><a class="nav-link" href="/ruoless/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/ruoless/tags/" data-nav-index="2">标签</a><a class="nav-link active" href="/ruoless/about/" data-nav-index="3" aria-current="page">关于</a></nav></header>
+    <main class="site-main">
+      <div id="route-view" data-route-path="/about/">
+<article class="about-page" data-page-body><nav class="breadcrumb" aria-label="breadcrumb"><a href="/ruoless/">首页</a><span class="sep">/</span><span class="breadcrumb-current" aria-current="page">关于</span></nav><header class="page-intro"><h1 class="page-title">关于</h1><p class="page-desc">关于这个站点、它的取舍，以及为什么选择纯静态方案。</p></header><div class="post-content"><h2>这个站点是什么</h2>
+<p>ruoless 是一个纯前端静态博客。构建期把 Markdown 生成为完整 HTML，运行期用原生 JavaScript 接管路由——没有框架，没有服务端进程，也没有一个需要常驻的容器。</p>
+<h2>为什么这样做</h2>
+<p>内容型站点需要的运行时能力其实很少：把文字排好版、让链接能跳转、让搜索引擎读到内容。这些能力在浏览器里就能完成，引入一套框架和运行时，成本往往高于收益。</p>
+<p>具体到取舍：</p>
+<ul>
+<li><strong>构建期生成全部页面</strong>，首屏与 SEO 拿到的是真实 HTML，而不是等脚本执行完才出现的空壳</li>
+<li><strong>运行期只接管路由</strong>，页头页脚不重建，跳转后正文区按需渲染</li>
+<li><strong>部署等于推文件</strong>，静态产物可以直接放 CDN，没有进程崩溃与冷启动</li>
+</ul>
+<h2>关于内容</h2>
+<p>这个站点主要写工程实践中的取舍与实现细节：构建流水线、路由设计、样式体系，以及一些读书笔记。写得不长，但尽量写清楚「为什么这样做」。</p>
+<h2>技术栈</h2>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>选型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>构建</td>
+<td>Vite</td>
+</tr>
+<tr>
+<td>页面生成</td>
+<td>自研 SSG 引擎</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td>marked + highlight.js</td>
+</tr>
+<tr>
+<td>路由</td>
+<td>自研 History API 路由</td>
+</tr>
+<tr>
+<td>样式</td>
+<td>原生 CSS 变量</td>
+</tr>
+</tbody></table>
+<h2>联系</h2>
+<p>如果对某篇文章有不同看法，或者发现了事实错误，欢迎通过文章页面的反馈渠道告诉我。</p>
+</div></article>
+      </div>
+    </main>
+<section class="ad-slot" aria-label="广告">
+  <span class="ad-slot-label">广告</span>
+  <div class="ad-slot-body"><ins class="adsbygoogle ad-slot-ins" style="display:block" data-ad-client="ca-pub-5246023826032601" data-ad-slot="8501189894" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div>
+</section><footer class="site-footer"><div class="footer-inner"><p class="copyright">&copy; 2026 -  Ruoless by Vanilla JS Development - All rights reserved.</p></div></footer>
+  </div>
+  <script type="module" crossorigin src="/ruoless/assets/index-B2XAJMn5.js"></script>
+</body>
+</html>

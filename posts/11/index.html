@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>用 CSS 变量搭一套最小设计系统 | Ruoless</title>
+  <meta name="description" content="不需要设计系统库，把字号、行高、间距、颜色收敛成变量就够了。">
+  <meta property="og:title" content="用 CSS 变量搭一套最小设计系统">
+  <meta property="og:description" content="不需要设计系统库，把字号、行高、间距、颜色收敛成变量就够了。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://stuffren.github.io/ruoless/posts/11/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://stuffren.github.io/ruoless/posts/11/">
+  <meta name="google-adsense-account" content="ca-pub-5246023826032601">
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5246023826032601"></script>
+  <link rel="stylesheet" crossorigin href="/ruoless/assets/index-C-ADAvfq.css">
+</head>
+<body>
+  <div id="app">
+<header class="site-header"><div class="header-inner"><a class="site-brand" href="/ruoless/">Ruoless</a><nav class="nav-desktop" aria-label="主导航"><a class="nav-link" href="/ruoless/" data-nav-index="0">首页</a><a class="nav-link" href="/ruoless/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/ruoless/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/ruoless/about/" data-nav-index="3">关于</a></nav><button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="nav-mobile"><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span></button></div><nav class="nav-mobile" id="nav-mobile" aria-label="移动端导航"><a class="nav-link" href="/ruoless/" data-nav-index="0">首页</a><a class="nav-link" href="/ruoless/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/ruoless/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/ruoless/about/" data-nav-index="3">关于</a></nav></header>
+    <main class="site-main">
+      <div id="route-view" data-route-path="/posts/11/">
+<article class="post-detail" data-page-body><nav class="breadcrumb" aria-label="breadcrumb"><a href="/ruoless/">首页</a><span class="sep">/</span><a href="/ruoless/categories/tech/">技术</a><span class="sep">/</span><span class="breadcrumb-current" aria-current="page">用 CSS 变量搭一套最小设计系统</span></nav><header class="post-head"><h1 class="post-title">用 CSS 变量搭一套最小设计系统</h1><div class="post-meta"><time class="post-date" datetime="2026-02-25">2026-02-25</time><a class="post-category" href="/ruoless/categories/tech/">技术</a><span class="post-tags"><a class="post-tag" href="/ruoless/tags/tooling/">工具链</a></span></div></header><div class="post-content"><h2>最小集合</h2>
+<p>一个内容站点的设计系统只需要四组变量：</p>
+<ul>
+<li>字号阶梯（<code>--text-xs</code> 到 <code>--text-3xl</code>）</li>
+<li>行高（<code>--leading-tight</code> 到 <code>--leading-relaxed</code>）</li>
+<li>间距（<code>--space-1</code> 到 <code>--space-8</code>）</li>
+<li>颜色（前景、背景、边框、强调色）</li>
+</ul>
+<h2>关键约定</h2>
+<p>组件里不许写死像素值：</p>
+<pre><code class="hljs language-css"><span class="hljs-comment">/* 不要这样 */</span>
+font<span class="hljs-operator">-</span>size: <span class="hljs-number">16</span>px;
+
+<span class="hljs-comment">/* 应该这样 */</span>
+font<span class="hljs-operator">-</span>size: var(<span class="hljs-comment">--text-base);</span></code></pre><p>这条约定的价值在于<strong>改一处生效全局</strong>。想整体放大字号，只改变量定义即可。</p>
+<h2>一个实际问题</h2>
+<p>CSS 变量不参与构建期的静态分析，写错了不会报错，只会静默失效。所以变量命名要成体系，且组件里出现的 <code>var(--x)</code> 必须在变量文件里有定义。</p>
+<p>可以考虑加一个简单的检查脚本，扫描所有 <code>var(--xxx)</code>，比对定义列表。</p>
+</div></article>
+      </div>
+    </main>
+<section class="ad-slot" aria-label="广告">
+  <span class="ad-slot-label">广告</span>
+  <div class="ad-slot-body"><ins class="adsbygoogle ad-slot-ins" style="display:block" data-ad-client="ca-pub-5246023826032601" data-ad-slot="8501189894" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div>
+</section><footer class="site-footer"><div class="footer-inner"><p class="copyright">&copy; 2026 -  Ruoless by Vanilla JS Development - All rights reserved.</p></div></footer>
+  </div>
+  <script type="module" crossorigin src="/ruoless/assets/index-B2XAJMn5.js"></script>
+</body>
+</html>

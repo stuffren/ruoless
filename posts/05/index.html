@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>为什么不用框架 | Ruoless</title>
+  <meta name="description" content="一个内容型站点需要的运行时能力其实很少，引入框架的成本远高于收益。">
+  <meta property="og:title" content="为什么不用框架">
+  <meta property="og:description" content="一个内容型站点需要的运行时能力其实很少，引入框架的成本远高于收益。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://stuffren.github.io/ruoless/posts/05/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://stuffren.github.io/ruoless/posts/05/">
+  <meta name="google-adsense-account" content="ca-pub-5246023826032601">
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5246023826032601"></script>
+  <link rel="stylesheet" crossorigin href="/ruoless/assets/index-C-ADAvfq.css">
+</head>
+<body>
+  <div id="app">
+<header class="site-header"><div class="header-inner"><a class="site-brand" href="/ruoless/">Ruoless</a><nav class="nav-desktop" aria-label="主导航"><a class="nav-link" href="/ruoless/" data-nav-index="0">首页</a><a class="nav-link" href="/ruoless/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/ruoless/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/ruoless/about/" data-nav-index="3">关于</a></nav><button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="nav-mobile"><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span></button></div><nav class="nav-mobile" id="nav-mobile" aria-label="移动端导航"><a class="nav-link" href="/ruoless/" data-nav-index="0">首页</a><a class="nav-link" href="/ruoless/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/ruoless/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/ruoless/about/" data-nav-index="3">关于</a></nav></header>
+    <main class="site-main">
+      <div id="route-view" data-route-path="/posts/05/">
+<article class="post-detail" data-page-body><nav class="breadcrumb" aria-label="breadcrumb"><a href="/ruoless/">首页</a><span class="sep">/</span><a href="/ruoless/categories/tech/">技术</a><span class="sep">/</span><span class="breadcrumb-current" aria-current="page">为什么不用框架</span></nav><header class="post-head"><h1 class="post-title">为什么不用框架</h1><div class="post-meta"><time class="post-date" datetime="2026-01-10">2026-01-10</time><a class="post-category" href="/ruoless/categories/tech/">技术</a><span class="post-tags"><a class="post-tag" href="/ruoless/tags/javascript/">JavaScript</a></span></div></header><div class="post-content"><p>一个博客需要什么运行时能力？</p>
+<ul>
+<li>路由切换</li>
+<li>渲染一段 HTML</li>
+<li>偶尔更新一下 meta</li>
+</ul>
+<p>就这些。而一个前端框架为了提供这些，会带来运行时、编译器、构建插件、状态管理约定，以及每次升级时的迁移成本。</p>
+<h2>真正稀缺的不是性能</h2>
+<p>框架的卖点通常是性能，但内容型站点的瓶颈从来不是 JavaScript 执行速度。真正稀缺的是<strong>可维护性</strong>：两年后你还能不能读懂自己的代码。</p>
+<p>原生 JavaScript 加 ES Module 的写法，两年后依然成立。它的 API 是语言本身的 API，不会因为某个库改版而失效。</p>
+<h2>边界在哪</h2>
+<p>不引框架不代表拒绝工具。这个站点仍然用了：</p>
+<ul>
+<li>Vite 做打包与开发服务器</li>
+<li>Marked 做 Markdown 解析</li>
+<li>highlight.js 做代码高亮</li>
+</ul>
+<p>判断标准很简单：<strong>如果这个工具只是在构建期跑一次，那它不会成为长期负担；如果它进入了运行时，就要慎重。</strong></p>
+</div></article>
+      </div>
+    </main>
+<section class="ad-slot" aria-label="广告">
+  <span class="ad-slot-label">广告</span>
+  <div class="ad-slot-body"><ins class="adsbygoogle ad-slot-ins" style="display:block" data-ad-client="ca-pub-5246023826032601" data-ad-slot="8501189894" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div>
+</section><footer class="site-footer"><div class="footer-inner"><p class="copyright">&copy; 2026 -  Ruoless by Vanilla JS Development - All rights reserved.</p></div></footer>
+  </div>
+  <script type="module" crossorigin src="/ruoless/assets/index-B2XAJMn5.js"></script>
+</body>
+</html>

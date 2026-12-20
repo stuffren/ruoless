@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>从 Markdown 到 HTML 的流水线 | Ruoless</title>
+  <meta name="description" content="一条流水线的质量取决于它在哪里失败，而不是它跑得多快。">
+  <meta property="og:title" content="从 Markdown 到 HTML 的流水线">
+  <meta property="og:description" content="一条流水线的质量取决于它在哪里失败，而不是它跑得多快。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://stuffren.github.io/ruoless/posts/12/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://stuffren.github.io/ruoless/posts/12/">
+  <meta name="google-adsense-account" content="ca-pub-5246023826032601">
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5246023826032601"></script>
+  <link rel="stylesheet" crossorigin href="/ruoless/assets/index-C-ADAvfq.css">
+</head>
+<body>
+  <div id="app">
+<header class="site-header"><div class="header-inner"><a class="site-brand" href="/ruoless/">Ruoless</a><nav class="nav-desktop" aria-label="主导航"><a class="nav-link" href="/ruoless/" data-nav-index="0">首页</a><a class="nav-link" href="/ruoless/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/ruoless/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/ruoless/about/" data-nav-index="3">关于</a></nav><button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="nav-mobile"><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span></button></div><nav class="nav-mobile" id="nav-mobile" aria-label="移动端导航"><a class="nav-link" href="/ruoless/" data-nav-index="0">首页</a><a class="nav-link" href="/ruoless/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/ruoless/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/ruoless/about/" data-nav-index="3">关于</a></nav></header>
+    <main class="site-main">
+      <div id="route-view" data-route-path="/posts/12/">
+<article class="post-detail" data-page-body><nav class="breadcrumb" aria-label="breadcrumb"><a href="/ruoless/">首页</a><span class="sep">/</span><a href="/ruoless/categories/tech/">技术</a><span class="sep">/</span><span class="breadcrumb-current" aria-current="page">从 Markdown 到 HTML 的流水线</span></nav><header class="post-head"><h1 class="post-title">从 Markdown 到 HTML 的流水线</h1><div class="post-meta"><time class="post-date" datetime="2026-02-05">2026-02-05</time><a class="post-category" href="/ruoless/categories/tech/">技术</a><span class="post-tags"><a class="post-tag" href="/ruoless/tags/ssg/">SSG</a><a class="post-tag" href="/ruoless/tags/tooling/">工具链</a></span></div></header><div class="post-content"><h2>流水线的三个阶段</h2>
+<ol>
+<li>读取：扫目录，拿到 Markdown 文件</li>
+<li>解析：拆 frontmatter，校验字段</li>
+<li>渲染：Markdown 转 HTML，套模板</li>
+</ol>
+<h2>校验应该让构建停下来</h2>
+<p>最容易被忽略的是第二阶段。很多项目对非法数据只打一条警告，然后继续构建。后果是脏数据进入产物，问题在线上才暴露。</p>
+<p>正确做法是<strong>直接抛错、非零退出</strong>。构建失败是便宜的，线上出错是昂贵的。</p>
+<h2>要校验什么</h2>
+<ul>
+<li>slug 格式（非法 slug 会直接变成坏 URL）</li>
+<li>slug 唯一性（重复会互相覆盖产物）</li>
+<li>分类是否存在（指向不存在的分类会生成空页面）</li>
+<li>标签是否存在</li>
+<li>字段是否都被消费（写了却没人读的字段是纯粹的噪音）</li>
+</ul>
+<h2>一个具体例子</h2>
+<pre><code class="hljs language-js"><span class="hljs-keyword">if</span> (seenSlugs.<span class="hljs-title function_">has</span>(meta.<span class="hljs-property">slug</span>)) {
+  <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">`<span class="hljs-subst">${label}</span>: slug &quot;<span class="hljs-subst">${meta.slug}</span>&quot; 与其他文章重复`</span>);
+}</code></pre><p>这行代码的价值不在于它能捕获错误，而在于它让&quot;重复 slug&quot;这件事在构建期就不可能发生。</p>
+</div></article>
+      </div>
+    </main>
+<section class="ad-slot" aria-label="广告">
+  <span class="ad-slot-label">广告</span>
+  <div class="ad-slot-body"><ins class="adsbygoogle ad-slot-ins" style="display:block" data-ad-client="ca-pub-5246023826032601" data-ad-slot="8501189894" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div>
+</section><footer class="site-footer"><div class="footer-inner"><p class="copyright">&copy; 2026 -  Ruoless by Vanilla JS Development - All rights reserved.</p></div></footer>
+  </div>
+  <script type="module" crossorigin src="/ruoless/assets/index-B2XAJMn5.js"></script>
+</body>
+</html>
