@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>环境变量只该有一个来源 | Ruoless</title>
+  <meta name="description" content="同一个配置项散落在三处、各自带一份默认值，是构建类项目最常见的技术债。">
+  <meta property="og:title" content="环境变量只该有一个来源">
+  <meta property="og:description" content="同一个配置项散落在三处、各自带一份默认值，是构建类项目最常见的技术债。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://id6b.top/posts/10/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://id6b.top/posts/10/">
+  <meta name="google-adsense-account" content="ca-pub-5246023826032601">
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5246023826032601"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DABhio2h.css">
+</head>
+<body>
+  <div id="app">
+<header class="site-header"><div class="header-inner"><a class="site-brand" href="/">Ruoless</a><nav class="nav-desktop" aria-label="主导航"><a class="nav-link" href="/" data-nav-index="0">首页</a><a class="nav-link" href="/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/about/" data-nav-index="3">关于</a></nav><button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="nav-mobile"><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span></button></div><nav class="nav-mobile" id="nav-mobile" aria-label="移动端导航"><a class="nav-link" href="/" data-nav-index="0">首页</a><a class="nav-link" href="/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/about/" data-nav-index="3">关于</a></nav></header>
+    <main class="site-main">
+      <div id="route-view" data-route-path="/posts/10/">
+<article class="post-detail" data-page-body><nav class="breadcrumb" aria-label="breadcrumb"><a href="/">首页</a><span class="sep">/</span><a href="/categories/tech/">技术</a><span class="sep">/</span><span class="breadcrumb-current" aria-current="page">环境变量只该有一个来源</span></nav><header class="post-head"><h1 class="post-title">环境变量只该有一个来源</h1><div class="post-meta"><time class="post-date" datetime="2026-01-20">2026-01-20</time><a class="post-category" href="/categories/tech/">技术</a><span class="post-tags"><a class="post-tag" href="/tags/tooling/">工具链</a></span></div></header><div class="post-content"><p>构建脚本和打包配置都要读环境变量。最省事的做法是各自 <code>process.env.X || &#39;默认值&#39;</code>，各自维护一份默认值。</p>
+<p>这个做法的问题在于：</p>
+<ol>
+<li>两处默认值迟早会不一致</li>
+<li>空字符串这类合法值会被 <code>||</code> 吞掉</li>
+<li>新增变量时要改两个地方，漏一个就静默出错</li>
+</ol>
+<h2>单一来源</h2>
+<p>把所有变量、类型、默认值集中到一份 schema：</p>
+<pre><code class="hljs language-js"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> envSchema = {
+  <span class="hljs-attr">BASE_PATH</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;string&#x27;</span>, <span class="hljs-attr">default</span>: <span class="hljs-string">&#x27;/&#x27;</span> },
+  <span class="hljs-attr">SITE_NAME</span>: { <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;string&#x27;</span>, <span class="hljs-attr">default</span>: <span class="hljs-string">&#x27;ruoless&#x27;</span> }
+};</code></pre><p>然后暴露一个工厂函数，<code>vite.config.js</code> 和构建脚本都调它：</p>
+<pre><code class="hljs language-js"><span class="hljs-keyword">const</span> env = <span class="hljs-title function_">createProjectEnv</span>();</code></pre><p>加载逻辑物理上只有一份，优先级链也就只有一条。</p>
+<h2>下游不再兜底</h2>
+<p>约定：<strong>默认值只在 schema 里出现一次</strong>。任何地方都不许再写 <code>env.get(&#39;X&#39;) || &#39;兜底&#39;</code>。</p>
+<p>这条约定的价值在于，当你看到某个配置值时，能确定它来自哪里。</p>
+</div></article>
+      </div>
+    </main>
+<section class="ad-slot" aria-label="广告">
+  <span class="ad-slot-label">广告</span>
+  <div class="ad-slot-body"><ins class="adsbygoogle ad-slot-ins" style="display:block" data-ad-client="ca-pub-5246023826032601" data-ad-slot="8501189894" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div>
+</section><footer class="site-footer"><div class="footer-inner"><p class="copyright">&copy; 2026 -  Ruoless by Vanilla JS Development - All rights reserved.</p></div></footer>
+  </div>
+  <script type="module" crossorigin src="/assets/index-dJE8lFqF.js"></script>
+</body>
+</html>

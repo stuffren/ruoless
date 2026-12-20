@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>没事儿别用SKILL | Ruoless</title>
+  <meta name="description" content="SKILL 卖的是&quot;自动想起&quot;。而&quot;自动想起&quot;只在一种情况下有价值——用这套做法的人，不知道这套做法的存在。">
+  <meta property="og:title" content="没事儿别用SKILL">
+  <meta property="og:description" content="SKILL 卖的是&quot;自动想起&quot;。而&quot;自动想起&quot;只在一种情况下有价值——用这套做法的人，不知道这套做法的存在。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://id6b.top/posts/15/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://id6b.top/posts/15/">
+  <meta name="google-adsense-account" content="ca-pub-5246023826032601">
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5246023826032601"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DABhio2h.css">
+</head>
+<body>
+  <div id="app">
+<header class="site-header"><div class="header-inner"><a class="site-brand" href="/">Ruoless</a><nav class="nav-desktop" aria-label="主导航"><a class="nav-link" href="/" data-nav-index="0">首页</a><a class="nav-link" href="/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/about/" data-nav-index="3">关于</a></nav><button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="nav-mobile"><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span></button></div><nav class="nav-mobile" id="nav-mobile" aria-label="移动端导航"><a class="nav-link" href="/" data-nav-index="0">首页</a><a class="nav-link" href="/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/about/" data-nav-index="3">关于</a></nav></header>
+    <main class="site-main">
+      <div id="route-view" data-route-path="/posts/15/">
+<article class="post-detail" data-page-body><nav class="breadcrumb" aria-label="breadcrumb"><a href="/">首页</a><span class="sep">/</span><a href="/categories/tech/">技术</a><span class="sep">/</span><span class="breadcrumb-current" aria-current="page">没事儿别用SKILL</span></nav><header class="post-head"><h1 class="post-title">没事儿别用SKILL</h1><div class="post-meta"><time class="post-date" datetime="2026-12-20">2026-12-20</time><a class="post-category" href="/categories/tech/">技术</a><span class="post-tags"><a class="post-tag" href="/tags/skill/">skill</a></span></div></header><div class="post-content"><p>当我第一次看到SKILL这个概念时，我以为它是一个可以提高效率，减少重复工作的好工具。<br>但是经过一次实际的操作和思考之后，我开始怀疑它的价值。     </p>
+<p>我之前做过一件事：从博客项目里抽离出 11 个通用模块。<br>做法是：先写一份通用提示词当母本，每抽一个模块，就复制母本、改掉模块名和输出路径，存成一份子提示词，再交给模型执行。<br>抽完之后我算了一下：11 份子提示词，每份和母本只差三行。<br>也就是说，我做的不是&quot;为每个模块设计方案&quot;，而是&quot;把同一份方案誊抄了 11 遍&quot;。<br>当时我的第一个念头是：这应该做成一个 SKILL。<br>然后我去看了 SKILL 到底长什么样。  </p>
+<h2>一个 SKILL 的目录</h2>
+<pre><code class="hljs language-plaintext"><span class="hljs-keyword">module</span><span class="hljs-operator">-</span>extract<span class="hljs-operator">/</span>
+├── SKILL.md                  ← 流程骨架
+├── <span class="hljs-keyword">references</span><span class="hljs-operator">/</span>
+│   ├── output<span class="hljs-operator">-</span>contract.md    ← 输出格式契约
+│   └── coupling<span class="hljs-operator">-</span>types.md     ← 耦合类型分类口径
+├── assets<span class="hljs-operator">/</span>
+│   └── <span class="hljs-keyword">result</span><span class="hljs-operator">-</span>template.md    ← 结果文件骨架
+└── modules<span class="hljs-operator">/</span>
+    ├── spa<span class="hljs-operator">-</span>router.md         ← 只有参数，没有流程
+    ├── markdown.md
+    ├── ssg<span class="hljs-operator">-</span>build.md
+    └── ... 每个模块一个文件</code></pre><p>要跑通 11 个模块，这套结构需要维护 1 个主文件、2 个参考文件、1 个模板文件，再加 11 个参数文件。<br>我的第一感觉是，这太繁琐了。
+如果照SKILL这种方式来完成一个任务，反而增加了复杂度。  </p>
+<h2>完成任务的最优解，是母本 + 三行参数</h2>
+<p>母本开头留一个参数区：</p>
+<pre><code class="hljs language-markdown"><span class="hljs-section">## 参数区</span>
+<span class="hljs-bullet">-</span> 模块名称：<span class="hljs-strong">____</span>
+<span class="hljs-bullet">-</span> 输出路径：<span class="hljs-strong">____</span>
+<span class="hljs-bullet">-</span> 特例说明：<span class="hljs-strong">____</span>（无则写&quot;无&quot;）</code></pre><p>对话里每个模块只说这三行。<br>一共一个文件。没有目录，没有 frontmatter，没有模板。<br>三行而不是一行，是因为模块名和输出路径每个模块都不同，特例只有个别模块才有。<br>这三样东西放不进流程里，只能跟着每次执行走。  </p>
+<h2>两边的差别</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>母本 + 三行参数</th>
+<th>SKILL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>要维护的文件</td>
+<td>1 个</td>
+<td>1 个主文件 + 3 个配套 + 每模块 1 个</td>
+</tr>
+<tr>
+<td>每次执行要做的</td>
+<td>说三行字</td>
+<td>被触发、加载正文、读对应参数文件</td>
+</tr>
+<tr>
+<td>改一次流程</td>
+<td>改 1 个文件</td>
+<td>改 1 个文件</td>
+</tr>
+<tr>
+<td>谁能想起来用它</td>
+<td>你自己</td>
+<td>模型按 description 自己判断</td>
+</tr>
+</tbody></table>
+<p>看这张表，前三行几乎打平，只有最后一行不一样。</p>
+<h2>SKILL 真正卖给你的，只有最后那一行</h2>
+<p>复用、单一来源、按模块拆分——这三样母本都有。母本本身就已经实现了&quot;同一份内容只存一份&quot;。<br>SKILL 唯一多出来的能力，是它的 name 和 description 常驻在上下文里，模型可以自己判断&quot;现在该用它&quot;。<br>一句话：<strong>SKILL 卖的是&quot;自动想起&quot;。</strong><br>而&quot;自动想起&quot;只在一种情况下有价值——用这套做法的人，不知道这套做法的存在。<br>你自己用，每次都是你主动开口说&quot;抽这个模块&quot;，模型不需要想起来。多出来的目录和描述，一次都用不上。<br>别人用，别人不知道你有这套流程，才需要模型替他想起。  </p>
+<h2>它同时收你一笔常驻成本</h2>
+<p>description 永远在场，正文才按需加载。写窄了，它永远不触发，你装了跟没装一样；写宽了，它会在不相关的任务里被拉进来，挤掉真正该用的东西。<br>这笔成本和你买到的东西是一体的：你付的正是&quot;让它常驻&quot;的钱。  </p>
+<h2>判断标准</h2>
+<p>一个问题：<strong>这套做法，会不会在没人提醒的情况下被需要？</strong><br>会——别人用、或者你自己半年后重新捡起来——就写成 SKILL。<br>不会——你自己一个人、每次都是你主动开口——就用母本加三行参数。  </p>
+<h2>两个容易混的地方</h2>
+<p><strong>一、SKILL 的 modules/ 目录，和对话里的三行参数，是同一个东西。</strong><br>你不是在比较&quot;有参数&quot;和&quot;没参数&quot;，你是在比较&quot;参数放在文件里，还是放在对话里&quot;。功能相同，交付方式不同，成本差一个目录结构。</p>
+<p><strong>二、SKILL 不管执行。</strong><br>读文件、写文件、调接口，仍然是工具的事。SKILL 只决定&quot;怎么想、输出成什么样&quot;。它交付判断力，不交付执行力。所以就算用了 SKILL，你原来的文件读写也一步都少不了。  </p>
+<h2>顺序</h2>
+<p>先合并成一份，再考虑包装。<br>合并的收益立刻兑现，成本几乎为零；包装的收益要等到有人不知道这套做法时才出现。<br>过早包装的代价，是把一个只需要合并文件的问题，变成一个需要维护工具的问题。  </p>
+</div></article>
+      </div>
+    </main>
+<section class="ad-slot" aria-label="广告">
+  <span class="ad-slot-label">广告</span>
+  <div class="ad-slot-body"><ins class="adsbygoogle ad-slot-ins" style="display:block" data-ad-client="ca-pub-5246023826032601" data-ad-slot="8501189894" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div>
+</section><footer class="site-footer"><div class="footer-inner"><p class="copyright">&copy; 2026 -  Ruoless by Vanilla JS Development - All rights reserved.</p></div></footer>
+  </div>
+  <script type="module" crossorigin src="/assets/index-dJE8lFqF.js"></script>
+</body>
+</html>

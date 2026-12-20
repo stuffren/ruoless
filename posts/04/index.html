@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Vite 配置里的三个坑 | Ruoless</title>
+  <meta name="description" content="base、define、emptyOutDir 这三项在静态站项目里最容易配错，且错了很难排查。">
+  <meta property="og:title" content="Vite 配置里的三个坑">
+  <meta property="og:description" content="base、define、emptyOutDir 这三项在静态站项目里最容易配错，且错了很难排查。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://id6b.top/posts/04/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://id6b.top/posts/04/">
+  <meta name="google-adsense-account" content="ca-pub-5246023826032601">
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5246023826032601"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DABhio2h.css">
+</head>
+<body>
+  <div id="app">
+<header class="site-header"><div class="header-inner"><a class="site-brand" href="/">Ruoless</a><nav class="nav-desktop" aria-label="主导航"><a class="nav-link" href="/" data-nav-index="0">首页</a><a class="nav-link" href="/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/about/" data-nav-index="3">关于</a></nav><button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="nav-mobile"><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span></button></div><nav class="nav-mobile" id="nav-mobile" aria-label="移动端导航"><a class="nav-link" href="/" data-nav-index="0">首页</a><a class="nav-link" href="/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/about/" data-nav-index="3">关于</a></nav></header>
+    <main class="site-main">
+      <div id="route-view" data-route-path="/posts/04/">
+<article class="post-detail" data-page-body><nav class="breadcrumb" aria-label="breadcrumb"><a href="/">首页</a><span class="sep">/</span><a href="/categories/tech/">技术</a><span class="sep">/</span><span class="breadcrumb-current" aria-current="page">Vite 配置里的三个坑</span></nav><header class="post-head"><h1 class="post-title">Vite 配置里的三个坑</h1><div class="post-meta"><time class="post-date" datetime="2026-01-15">2026-01-15</time><a class="post-category" href="/categories/tech/">技术</a><span class="post-tags"><a class="post-tag" href="/tags/tooling/">工具链</a></span></div></header><div class="post-content"><h2>base</h2>
+<p>部署到子路径（比如 GitHub Pages 的项目页）时，<code>base</code> 必须写成 <code>/&lt;repo&gt;/</code>。写成 <code>/</code> 会导致所有资源请求 404，但页面本身能打开——因为 HTML 是从正确路径拿到的。</p>
+<p>这种&quot;页面能开但样式全丢&quot;的现象，八成是 <code>base</code> 配错了。</p>
+<h2>define</h2>
+<p><code>define</code> 注入的是<strong>编译期文本替换</strong>，不是运行时变量。这意味着：</p>
+<pre><code class="hljs language-js"><span class="hljs-attr">define</span>: { <span class="hljs-attr">__BASE_PATH__</span>: <span class="hljs-string">&#x27;&quot;/&quot;&#x27;</span> }</code></pre><p>值必须自己带引号。写成 <code>&#39;/&#39;</code> 会被当成一个表达式，替换后代码直接语法错误。</p>
+<h2>emptyOutDir</h2>
+<p>默认情况下，如果 <code>outDir</code> 在项目根目录之外，Vite 会拒绝清空并给出警告。静态站的产物目录通常就在项目内，所以能清空；但如果有人把 <code>outDir</code> 指到别处，旧文件会残留，导致&quot;改了代码但产物没变&quot;。</p>
+<p>明确写 <code>emptyOutDir: true</code> 可以避免这类困惑。</p>
+</div></article>
+      </div>
+    </main>
+<section class="ad-slot" aria-label="广告">
+  <span class="ad-slot-label">广告</span>
+  <div class="ad-slot-body"><ins class="adsbygoogle ad-slot-ins" style="display:block" data-ad-client="ca-pub-5246023826032601" data-ad-slot="8501189894" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div>
+</section><footer class="site-footer"><div class="footer-inner"><p class="copyright">&copy; 2026 -  Ruoless by Vanilla JS Development - All rights reserved.</p></div></footer>
+  </div>
+  <script type="module" crossorigin src="/assets/index-dJE8lFqF.js"></script>
+</body>
+</html>

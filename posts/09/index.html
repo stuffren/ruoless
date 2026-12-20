@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>你好，世界 | Ruoless</title>
+  <meta name="description" content="这是这个站点的第一篇文章，说明为什么要用纯静态的方式重新搭一个博客。">
+  <meta property="og:title" content="你好，世界">
+  <meta property="og:description" content="这是这个站点的第一篇文章，说明为什么要用纯静态的方式重新搭一个博客。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://id6b.top/posts/09/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://id6b.top/posts/09/">
+  <meta name="google-adsense-account" content="ca-pub-5246023826032601">
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5246023826032601"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DABhio2h.css">
+</head>
+<body>
+  <div id="app">
+<header class="site-header"><div class="header-inner"><a class="site-brand" href="/">Ruoless</a><nav class="nav-desktop" aria-label="主导航"><a class="nav-link" href="/" data-nav-index="0">首页</a><a class="nav-link" href="/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/about/" data-nav-index="3">关于</a></nav><button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="nav-mobile"><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span></button></div><nav class="nav-mobile" id="nav-mobile" aria-label="移动端导航"><a class="nav-link" href="/" data-nav-index="0">首页</a><a class="nav-link" href="/categories/" data-nav-index="1">分类</a><a class="nav-link" href="/tags/" data-nav-index="2">标签</a><a class="nav-link" href="/about/" data-nav-index="3">关于</a></nav></header>
+    <main class="site-main">
+      <div id="route-view" data-route-path="/posts/09/">
+<article class="post-detail" data-page-body><nav class="breadcrumb" aria-label="breadcrumb"><a href="/">首页</a><span class="sep">/</span><a href="/categories/tech/">技术</a><span class="sep">/</span><span class="breadcrumb-current" aria-current="page">你好，世界</span></nav><header class="post-head"><h1 class="post-title">你好，世界</h1><div class="post-meta"><time class="post-date" datetime="2026-01-01">2026-01-01</time><a class="post-category" href="/categories/tech/">技术</a><span class="post-tags"><a class="post-tag" href="/tags/javascript/">JavaScript</a><a class="post-tag" href="/tags/ssg/">SSG</a></span></div></header><div class="post-content"><h2>为什么重新开始</h2>
+<p>这个站点原本是一个跑在服务端渲染框架上的博客。它工作得很好，但每次发布都要等待容器构建、依赖安装、进程重启，一次部署往往要几分钟。而实际上，我写的不过是一些不会变的文字。</p>
+<p>于是我把它拆掉了，换成现在这套方案：<strong>构建期生成全部 HTML，运行期用原生 JavaScript 接管路由</strong>。</p>
+<h2>它带来了什么</h2>
+<ul>
+<li>部署变成&quot;把一堆静态文件推到 CDN&quot;，几秒钟完成</li>
+<li>没有服务端进程，也就没有进程崩溃</li>
+<li>搜索引擎拿到的是完整 HTML，而不是一个空壳</li>
+</ul>
+<p>代价是构建时需要多做一步静态生成。但这步只在发布时跑一次，完全可以接受。</p>
+<h2>接下来</h2>
+<p>后面的文章会分别讲这套架构里几个关键决定：为什么不用框架、为什么自己写 SSG、环境变量怎么管。</p>
+</div></article>
+      </div>
+    </main>
+<section class="ad-slot" aria-label="广告">
+  <span class="ad-slot-label">广告</span>
+  <div class="ad-slot-body"><ins class="adsbygoogle ad-slot-ins" style="display:block" data-ad-client="ca-pub-5246023826032601" data-ad-slot="8501189894" data-ad-format="horizontal" data-full-width-responsive="false"></ins></div>
+</section><footer class="site-footer"><div class="footer-inner"><p class="copyright">&copy; 2026 -  Ruoless by Vanilla JS Development - All rights reserved.</p></div></footer>
+  </div>
+  <script type="module" crossorigin src="/assets/index-dJE8lFqF.js"></script>
+</body>
+</html>
